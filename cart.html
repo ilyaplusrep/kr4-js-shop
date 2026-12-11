@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина — RockRockRock</title>
+    <meta name="description" content="Корзина: выбранные камни, количество, промокод и итоговая сумма.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@700;900&family=Manrope:wght@400;500;600;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/product.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/validation.js" defer></script>
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <a class="site-header__logo" href="index.html">RockRockRock</a>
+
+        <a class="header-cart header-cart--active" href="cart.html" aria-current="page">
+            <svg class="header-cart__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M5 8h14l-1.2 12H6.2L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+            <span class="header-cart__text">Корзина</span>
+            <span class="header-cart__count" data-cart-count>0</span>
+        </a>
+
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span class="nav-toggle__icon" aria-hidden="true"></span>
+            Меню
+        </button>
+
+        <nav class="site-nav" id="site-nav" aria-label="Основная навигация">
+            <ul class="site-nav__list">
+                <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заявка</a></li>
+                <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="page" id="main" tabindex="-1">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a class="breadcrumbs__item breadcrumbs__link" href="index.html">Главная</a>
+            <span class="breadcrumbs__item breadcrumbs__item--current" aria-current="page">Корзина</span>
+        </nav>
+
+        <h1 class="page-title">Корзина</h1>
+
+        <!-- всё содержимое строит JavaScript (cart.js) из localStorage и data.js -->
+        <div class="cart" id="cart-content" hidden>
+            <section class="cart__items" aria-labelledby="cart-items-title">
+                <h2 class="visually-hidden" id="cart-items-title">Товары в корзине</h2>
+                <ul class="cart__list" id="cart-list"></ul>
+                <button class="button button--ghost button--small" type="button" id="cart-clear">Очистить корзину</button>
+            </section>
+
+            <aside class="cart-summary" aria-labelledby="cart-summary-title">
+                <h2 class="cart-summary__title" id="cart-summary-title">Итого</h2>
+                <dl class="cart-summary__list" aria-live="polite">
+                    <div class="cart-summary__row"><dt>Товаров</dt><dd id="cart-count">0</dd></div>
+                    <div class="cart-summary__row"><dt>Сумма</dt><dd id="cart-subtotal">0 ₽</dd></div>
+                    <div class="cart-summary__row cart-summary__row--discount" id="cart-discount-row" hidden><dt id="cart-discount-label">Скидка</dt><dd id="cart-discount">0 ₽</dd></div>
+                    <div class="cart-summary__row cart-summary__row--total"><dt>К оплате</dt><dd id="cart-total">0 ₽</dd></div>
+                </dl>
+
+                <form class="promo-form" id="promo-form" novalidate>
+                    <label class="order-form__label" for="promo-code">Промокод</label>
+                    <div class="promo-form__row">
+                        <input class="order-form__input" id="promo-code" name="promo" type="text"
+                            placeholder="Например, KAMEN10" autocomplete="off" aria-describedby="promo-message">
+                        <button class="button button--ghost button--small" type="submit">Применить</button>
+                    </div>
+                    <p class="promo-form__message" id="promo-message" aria-live="polite"></p>
+                </form>
+
+                <a class="button cart-summary__checkout" href="order.html?product=cart">Оформить заявку</a>
+            </aside>
+        </div>
+
+        <section class="cart-empty" id="cart-empty" hidden>
+            <svg class="catalog-empty__icon" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true" focusable="false">
+                <path d="M8 38c-4-6 0-16 8-22s18-10 28-8 16 10 14 20-10 14-24 14S12 44 8 38Z" fill="#b8b0a4" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                <path d="M22 20c4-3 9-4 13-3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <h2 class="catalog-empty__title">В корзине пусто</h2>
+            <p class="catalog-empty__text">Камни сами себя не купят. Хотя они вообще ничего сами не делают.</p>
+            <a class="button" href="catalog.html">Перейти в каталог</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <nav class="footer-nav" aria-label="Быстрые ссылки">
+            <ul class="footer-nav__list">
+                <li class="footer-nav__item"><a class="footer-nav__link" href="index.html#advantages">Почему камни</a></li>
+                <li class="footer-nav__item"><a class="footer-nav__link" href="index.html#popular">Хиты продаж</a></li>
+                <li class="footer-nav__item"><a class="footer-nav__link" href="index.html#faq">Вопросы</a></li>
+                <li class="footer-nav__item"><a class="footer-nav__link" href="catalog.html#filters">Фильтры каталога</a></li>
+                <li class="footer-nav__item"><a class="footer-nav__link" href="contacts.html#address">Как нас найти</a></li>
+            </ul>
+        </nav>
+        <p class="site-footer__text">© 2026 RockRockRock. Все камни защищены.</p>
+        <p class="site-footer__text">Почта: rockrock@ro.ck · Телефон: +7 (900) 000-00-00</p>
+    </footer>
+</body>
+
+</html>
