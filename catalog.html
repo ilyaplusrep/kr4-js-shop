@@ -15,6 +15,12 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/product.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -23,6 +29,14 @@
 
     <header class="site-header">
         <a class="site-header__logo" href="index.html">RockRockRock</a>
+
+        <a class="header-cart" href="cart.html">
+            <svg class="header-cart__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M5 8h14l-1.2 12H6.2L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+            <span class="header-cart__text">Корзина</span>
+            <span class="header-cart__count" data-cart-count>0</span>
+        </a>
 
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
             <span class="nav-toggle__icon" aria-hidden="true"></span>
@@ -61,18 +75,21 @@
                 <form class="filters__panel" id="filters-panel">
                     <fieldset class="filters__group">
                         <legend class="filters__subtitle">Категория</legend>
+                        <!-- value совпадают с product.category в data.js -->
                         <ul class="filters__list">
-                            <li class="filters__item"><label class="filters__option"><input class="filters__checkbox" type="checkbox" name="category" value="office"> Офисные</label></li>
-                            <li class="filters__item"><label class="filters__option"><input class="filters__checkbox" type="checkbox" name="category" value="gift"> Подарочные</label></li>
-                            <li class="filters__item"><label class="filters__option"><input class="filters__checkbox" type="checkbox" name="category" value="premium"> Премиум</label></li>
-                            <li class="filters__item"><label class="filters__option"><input class="filters__checkbox" type="checkbox" name="category" value="budget"> Для бедных</label></li>
+                            <li class="filters__item"><label class="filters__option"><input class="filters__checkbox" type="radio" name="category" value="all" checked> Все</label></li>
+                            <li class="filters__item"><label class="filters__option"><input class="filters__checkbox" type="radio" name="category" value="office"> Офисные</label></li>
+                            <li class="filters__item"><label class="filters__option"><input class="filters__checkbox" type="radio" name="category" value="gift"> Подарочные</label></li>
+                            <li class="filters__item"><label class="filters__option"><input class="filters__checkbox" type="radio" name="category" value="premium"> Премиум</label></li>
+                            <li class="filters__item"><label class="filters__option"><input class="filters__checkbox" type="radio" name="category" value="budget"> Для бедных</label></li>
                         </ul>
                     </fieldset>
 
                     <fieldset class="filters__group">
-                        <legend class="filters__subtitle">Наличие</legend>
+                        <legend class="filters__subtitle">Показать</legend>
                         <ul class="filters__list">
-                            <li class="filters__item"><label class="filters__option"><input class="filters__checkbox" type="checkbox" name="stock" value="yes"> Только в наличии</label></li>
+                            <li class="filters__item"><label class="filters__option"><input class="filters__checkbox" type="checkbox" name="available"> Только в наличии</label></li>
+                            <li class="filters__item"><label class="filters__option"><input class="filters__checkbox" type="checkbox" name="favorites"> Избранное <span class="filters__count" id="favorites-count">0</span></label></li>
                         </ul>
                     </fieldset>
 
@@ -82,122 +99,44 @@
 
             <section class="catalog__results" aria-labelledby="products-title">
                 <h2 class="visually-hidden" id="products-title">Список товаров</h2>
-                <!-- aria-live: скринридер сам озвучит новое число после фильтрации -->
-                <p class="catalog__count" id="catalog-count" aria-live="polite">Найдено камней: 6</p>
-                <p class="catalog__empty" id="catalog-empty" hidden>Таких камней нет. Попробуйте снять часть фильтров.</p>
 
-                <div class="catalog__products">
-                    <article class="product-card" data-category="office budget" data-stock="yes">
-                        <picture class="product-card__media">
-                            <source type="image/avif"
-                                srcset="images/rock-1-sm.avif 320w, images/rock-1-lg.avif 350w"
-                                sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px">
-                            <img class="product-card__image" src="images/rock-1-sm.webp"
-                                srcset="images/rock-1-sm.webp 320w, images/rock-1-lg.webp 350w"
-                                sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px"
-                                alt="Серый гладкий камень круглой формы" width="320" height="320" loading="lazy">
-                        </picture>
-                        <span class="product-card__badge badge badge--hit">Хит</span>
-                        <p class="product-card__price">99 ₽</p>
-                        <h3 class="product-card__title">Камень Обыкновенный</h3>
-                        <p class="product-card__description">Классика. Серый, круглый, надёжный.</p>
-                        <div class="product-card__actions">
-                            <a class="product-card__link" href="product.html">Подробнее<span class="visually-hidden"> о товаре «Камень Обыкновенный»</span></a>
-                        </div>
-                    </article>
+                <!-- поиск и сортировка всегда на виду, даже когда фильтры свёрнуты -->
+                <div class="catalog__toolbar">
+                    <form class="catalog__search" id="catalog-search-form" role="search">
+                        <label class="order-form__label" for="catalog-search">Поиск по названию</label>
+                        <input class="order-form__input" id="catalog-search" type="search"
+                            placeholder="Например, «глазками»" autocomplete="off">
+                    </form>
 
-                    <article class="product-card" data-category="office gift" data-stock="yes">
-                        <picture class="product-card__media">
-                            <source type="image/avif"
-                                srcset="images/rock-2-sm.avif 320w, images/rock-2-lg.avif 800w"
-                                sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px">
-                            <img class="product-card__image" src="images/rock-2-sm.webp"
-                                srcset="images/rock-2-sm.webp 320w, images/rock-2-lg.webp 800w"
-                                sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px"
-                                alt="Крупный тёмный валун" width="320" height="320" loading="lazy">
-                        </picture>
-                        <span class="product-card__badge badge badge--new">Новинка</span>
-                        <p class="product-card__price">4999 ₽</p>
-                        <h3 class="product-card__title">Большой камень</h3>
-                        <p class="product-card__description">Реально большой. Давит. Всегда рядом.</p>
-                        <div class="product-card__actions">
-                            <a class="product-card__link" href="product.html">Подробнее<span class="visually-hidden"> о товаре «Большой камень»</span></a>
-                        </div>
-                    </article>
-
-                    <article class="product-card product-card--soldout" data-category="premium" data-stock="no">
-                        <picture class="product-card__media">
-                            <source type="image/avif"
-                                srcset="images/rock-3-sm.avif 320w, images/rock-3-lg.avif 800w"
-                                sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px">
-                            <img class="product-card__image" src="images/rock-3-sm.webp"
-                                srcset="images/rock-3-sm.webp 320w, images/rock-3-lg.webp 800w"
-                                sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px"
-                                alt="Блестящий камень премиум-класса" width="320" height="320" loading="lazy">
-                        </picture>
-                        <p class="product-card__price">9999 ₽</p>
-                        <h3 class="product-card__title">Камень «Люкс»</h3>
-                        <p class="product-card__description">Камень подороже. Временно закончился.</p>
-                        <div class="product-card__actions">
-                            <a class="product-card__link" href="product.html">Подробнее<span class="visually-hidden"> о товаре «Камень «Люкс»»</span></a>
-                        </div>
-                    </article>
-
-                    <article class="product-card" data-category="budget office" data-stock="yes">
-                        <picture class="product-card__media">
-                            <source type="image/avif"
-                                srcset="images/rock-4-sm.avif 320w, images/rock-4-lg.avif 350w"
-                                sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px">
-                            <img class="product-card__image" src="images/rock-4-sm.webp"
-                                srcset="images/rock-4-sm.webp 320w, images/rock-4-lg.webp 350w"
-                                sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px"
-                                alt="Небольшой серый камешек" width="320" height="320" loading="lazy">
-                        </picture>
-                        <p class="product-card__price">49 ₽</p>
-                        <h3 class="product-card__title">Маленький камень</h3>
-                        <p class="product-card__description">Маленький, бесполезный.</p>
-                        <div class="product-card__actions">
-                            <a class="product-card__link" href="product.html">Подробнее<span class="visually-hidden"> о товаре «Маленький камень»</span></a>
-                        </div>
-                    </article>
-
-                    <article class="product-card" data-category="gift budget" data-stock="yes">
-                        <picture class="product-card__media">
-                            <source type="image/avif"
-                                srcset="images/rock-5-sm.avif 320w, images/rock-5-lg.avif 400w"
-                                sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px">
-                            <img class="product-card__image" src="images/rock-5-sm.webp"
-                                srcset="images/rock-5-sm.webp 320w, images/rock-5-lg.webp 400w"
-                                sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px"
-                                alt="Камень с наклеенными глазками" width="320" height="320" loading="lazy">
-                        </picture>
-                        <span class="product-card__badge badge badge--sale">Скидка</span>
-                        <p class="product-card__price">199 ₽</p>
-                        <h3 class="product-card__title">Камень с глазками</h3>
-                        <p class="product-card__description">Смотрит на вас. Всегда.</p>
-                        <div class="product-card__actions">
-                            <a class="product-card__link" href="product.html">Подробнее<span class="visually-hidden"> о товаре «Камень с глазками»</span></a>
-                        </div>
-                    </article>
-
-                    <article class="product-card" data-category="premium gift" data-stock="yes">
-                        <picture class="product-card__media">
-                            <source type="image/avif"
-                                srcset="images/rock-6-sm.avif 320w, images/rock-6-lg.avif 800w"
-                                sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px">
-                            <img class="product-card__image" src="images/rock-6-sm.webp"
-                                srcset="images/rock-6-sm.webp 320w, images/rock-6-lg.webp 800w"
-                                sizes="(min-width: 1024px) 250px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px"
-                                alt="Яркий камень, похожий на самоцвет" width="320" height="320" loading="lazy">
-                        </picture>
-                        <p class="product-card__price">1999 ₽</p>
-                        <h3 class="product-card__title">Драгоценный камень</h3>
-                        <p class="product-card__description">На самом деле нет.</p>
-                        <div class="product-card__actions">
-                            <a class="product-card__link" href="product.html">Подробнее<span class="visually-hidden"> о товаре «Драгоценный камень»</span></a>
-                        </div>
-                    </article>
+                    <div class="catalog__sort">
+                        <label class="order-form__label" for="catalog-sort">Сортировка</label>
+                        <select class="order-form__input" id="catalog-sort">
+                            <option value="default">Сначала популярные</option>
+                            <option value="price-asc">Сначала дешёвые</option>
+                            <option value="price-desc">Сначала дорогие</option>
+                            <option value="title-asc">По названию, А→Я</option>
+                            <option value="rating-desc">По рейтингу</option>
+                        </select>
+                    </div>
                 </div>
+
+                <!-- aria-live: скринридер сам озвучит новое число после фильтрации -->
+                <p class="catalog__count" id="catalog-count" aria-live="polite">Загружаем камни…</p>
+
+                <div class="catalog__empty catalog-empty" id="catalog-empty" hidden>
+                    <svg class="catalog-empty__icon" viewBox="0 0 64 48" width="64" height="48" aria-hidden="true" focusable="false">
+                        <path d="M8 38c-4-6 0-16 8-22s18-10 28-8 16 10 14 20-10 14-24 14S12 44 8 38Z" fill="#b8b0a4" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                        <path d="M22 20c4-3 9-4 13-3" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                    <h3 class="catalog-empty__title">Ничего не нашлось</h3>
+                    <p class="catalog-empty__text" id="catalog-empty-text"></p>
+                    <button class="button" type="button" id="catalog-empty-reset">Сбросить поиск и фильтры</button>
+                    <p class="catalog-empty__hint">Или посмотрите популярные камни:</p>
+                    <div class="catalog-empty__suggestions" id="catalog-empty-suggestions"></div>
+                </div>
+
+                <!-- карточки создаёт JavaScript (catalog.js) из массива products в data.js -->
+                <div class="catalog__products" id="catalog-products"></div>
             </section>
         </div>
     </main>
