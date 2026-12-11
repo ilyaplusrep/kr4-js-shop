@@ -1227,13 +1227,36 @@ body::before {
 /* =========================================
    21. КР4: КОРЗИНА В ШАПКЕ
    ========================================= */
-/* на узком экране в шапке три элемента: логотип, корзина, меню — уменьшаем зазоры */
+/* на узком экране в шапке три элемента: логотип, корзина, меню — уменьшаем зазоры,
+   логотип чуть мельче, у кнопки меню только иконка (до 480px, см. responsive.css) */
 .site-header {
   gap: var(--space-sm);
 }
 
+.site-header__logo {
+  font-size: 20px;
+}
+
+.nav-toggle {
+  position: relative;
+  justify-content: center;
+  min-width: var(--tap-size);
+  padding: 0 12px;
+}
+
+/* слово «Меню» скрыто визуально, но остаётся названием кнопки для скринридера */
+.nav-toggle__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 .header-cart {
   position: relative;
+  flex-shrink: 0; /* кнопка корзины не сжимается, даже если в шапке тесно */
   display: inline-flex;
   align-items: center;
   gap: var(--space-sm);
@@ -1271,6 +1294,7 @@ body::before {
 }
 
 .header-cart__count {
+  flex-shrink: 0;
   display: inline-grid;
   place-items: center;
   min-width: 26px;

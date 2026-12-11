@@ -63,6 +63,23 @@ h3 {
    ========================================= */
 @media (min-width: 480px) {
 
+  /* шапка: места хватает — логотип обычного размера, у кнопки меню снова есть слово */
+  .site-header__logo {
+    font-size: 24px;
+  }
+
+  .nav-toggle {
+    padding: 0 var(--space-md);
+  }
+
+  .nav-toggle__text {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
   /* hero: кнопка и ссылка снова в одну строку */
   .hero__actions {
     flex-direction: row;
@@ -310,18 +327,10 @@ h3 {
     gap: var(--space-md);
   }
 
+  /* на планшете места мало: корзина только иконкой и счётчиком, слово «Корзина» — с 1024px */
   .header-cart {
     order: 3;
     margin-left: 0;
-    padding: 0 var(--space-sm) 0 var(--space-md);
-  }
-
-  .header-cart__text {
-    position: static;
-    width: auto;
-    height: auto;
-    overflow: visible;
-    clip: auto;
   }
 
   .site-nav {
@@ -415,6 +424,18 @@ h3 {
 
   .site-nav__list {
     gap: var(--space-lg);
+  }
+
+  .header-cart {
+    padding: 0 var(--space-sm) 0 var(--space-md);
+  }
+
+  .header-cart__text {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
   }
 
   /* корзина: позиции слева, итог справа и липнет при прокрутке */
