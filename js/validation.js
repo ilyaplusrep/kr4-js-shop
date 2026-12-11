@@ -331,7 +331,7 @@ function initOtherForms() {
   if (feedbackForm) {
     initFormValidation(feedbackForm, (data) => {
       feedbackForm.reset();
-      showToast(`${data.name}, сообщение отправлено. Ответим за геологическую эпоху (обычно за день).`);
+      showToast(`${data.name}, сообщение отправлено. Ответим в течение дня.`);
     });
   }
 
