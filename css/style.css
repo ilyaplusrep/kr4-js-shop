@@ -697,9 +697,14 @@ main:focus {
 }
 
 /* обёртка <picture>: занимает левую колонку на три строки (цена, название, описание) */
-.product-card__media {
+/* ссылка-обёртка картинки: занимает левую колонку на четыре строки (цена, название, мета, описание) */
+.product-card__image-link {
   display: block;
   grid-row: 1 / 5;
+}
+
+.product-card__media {
+  display: block;
 }
 
 .product-card__image {
@@ -728,6 +733,15 @@ main:focus {
 .product-card__title {
   font-size: 18px;
   margin: var(--space-xs) 0;
+}
+
+.product-card__title-link {
+  text-decoration: none;
+}
+
+.product-card__title-link:hover {
+  color: var(--color-accent-dark);
+  text-decoration: underline;
 }
 
 .product-card__description {

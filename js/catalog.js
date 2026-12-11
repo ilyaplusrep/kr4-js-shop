@@ -81,7 +81,15 @@ function createProductCard(product, query = '') {
   card.dataset.id = product.id;
   if (!product.isAvailable) card.classList.add('product-card--soldout');
 
-  card.append(createProductImage(product));
+  // картинка — тоже ссылка на товар. tabindex=-1 и aria-hidden: с клавиатуры и для скринридера
+  // хватает ссылки в названии, второй раз одно и то же не повторяем
+  const imageLink = document.createElement('a');
+  imageLink.classList.add('product-card__image-link');
+  imageLink.href = `product.html?id=${product.id}`;
+  imageLink.tabIndex = -1;
+  imageLink.setAttribute('aria-hidden', 'true');
+  imageLink.append(createProductImage(product));
+  card.append(imageLink);
 
   if (product.badge) {
     const badge = document.createElement('span');
@@ -110,9 +118,14 @@ function createProductCard(product, query = '') {
     price.append(' ', oldPrice);
   }
 
+  // название — ссылка на страницу товара
   const title = document.createElement('h3');
   title.classList.add('product-card__title');
-  title.append(createHighlightedText(product.title, query));
+  const titleLink = document.createElement('a');
+  titleLink.classList.add('product-card__title-link');
+  titleLink.href = `product.html?id=${product.id}`;
+  titleLink.append(createHighlightedText(product.title, query));
+  title.append(titleLink);
 
   const meta = document.createElement('p');
   meta.classList.add('product-card__meta');
