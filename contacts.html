@@ -13,6 +13,12 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/product.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -21,6 +27,14 @@
 
     <header class="site-header">
         <a class="site-header__logo" href="index.html">RockRockRock</a>
+
+        <a class="header-cart" href="cart.html">
+            <svg class="header-cart__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M5 8h14l-1.2 12H6.2L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+            <span class="header-cart__text">Корзина</span>
+            <span class="header-cart__count" data-cart-count>0</span>
+        </a>
 
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
             <span class="nav-toggle__icon" aria-hidden="true"></span>
@@ -78,11 +92,11 @@
                     <div class="order-form__field">
                         <label class="order-form__label" for="feedback-message">Сообщение</label>
                         <textarea class="order-form__input" id="feedback-message" name="message" rows="4"
-                            placeholder="Ваш вопрос" minlength="5" required></textarea>
+                            placeholder="Ваш вопрос" minlength="10" required></textarea>
                     </div>
 
                     <div class="order-form__field order-form__field--checkbox">
-                        <input class="order-form__checkbox" id="feedback-agreement" name="agreement" type="checkbox" required>
+                        <input class="order-form__checkbox" id="feedback-agreement" name="agreement" type="checkbox" data-label="Согласие" required>
                         <label class="order-form__checkbox-label" for="feedback-agreement">Я согласен на обработку данных</label>
                     </div>
 
@@ -93,9 +107,6 @@
             </section>
         </div>
 
-        <p class="success-message" id="success-message" role="status" hidden>
-            Сообщение отправлено! Камень передаст его менеджеру.
-        </p>
     </main>
 
     <footer class="site-footer">

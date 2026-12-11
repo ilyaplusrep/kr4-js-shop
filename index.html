@@ -16,6 +16,12 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/product.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -24,6 +30,14 @@
 
     <header class="site-header">
         <a class="site-header__logo" href="index.html">RockRockRock</a>
+
+        <a class="header-cart" href="cart.html">
+            <svg class="header-cart__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M5 8h14l-1.2 12H6.2L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+            <span class="header-cart__text">Корзина</span>
+            <span class="header-cart__count" data-cart-count>0</span>
+        </a>
 
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
             <span class="nav-toggle__icon" aria-hidden="true"></span>
@@ -75,75 +89,16 @@
             <section class="popular" id="popular">
                 <h2 class="section-title">Хиты продаж</h2>
 
-                <div class="popular__grid">
-                    <article class="product-card">
-                        <picture class="product-card__media">
-                            <source type="image/avif"
-                                srcset="images/rock-1-sm.avif 320w, images/rock-1-lg.avif 350w"
-                                sizes="(min-width: 1024px) 240px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px">
-                            <img class="product-card__image" src="images/rock-1-sm.webp"
-                                srcset="images/rock-1-sm.webp 320w, images/rock-1-lg.webp 350w"
-                                sizes="(min-width: 1024px) 240px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px"
-                                alt="Серый гладкий камень круглой формы" width="320" height="320" loading="lazy">
-                        </picture>
-                        <span class="product-card__badge badge badge--hit">Хит</span>
-                        <p class="product-card__price">99 ₽</p>
-                        <h3 class="product-card__title">Камень Обыкновенный</h3>
-                        <p class="product-card__description">Классика. Серый, круглый, надёжный. Ничего лишнего.</p>
-                        <div class="product-card__actions">
-                            <a class="product-card__link" href="product.html">Подробнее<span class="visually-hidden"> о товаре «Камень Обыкновенный»</span></a>
-                            <button class="button product-card__button" type="button"
-                                data-product="Камень Обыкновенный">Заказать</button>
-                        </div>
-                    </article>
-
-                    <article class="product-card">
-                        <picture class="product-card__media">
-                            <source type="image/avif"
-                                srcset="images/rock-2-sm.avif 320w, images/rock-2-lg.avif 800w"
-                                sizes="(min-width: 1024px) 240px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px">
-                            <img class="product-card__image" src="images/rock-2-sm.webp"
-                                srcset="images/rock-2-sm.webp 320w, images/rock-2-lg.webp 800w"
-                                sizes="(min-width: 1024px) 240px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px"
-                                alt="Крупный тёмный валун" width="320" height="320" loading="lazy">
-                        </picture>
-                        <span class="product-card__badge badge badge--new">Новинка</span>
-                        <p class="product-card__price">4999 ₽</p>
-                        <h3 class="product-card__title">Большой камень</h3>
-                        <p class="product-card__description">Реально большой. Давит. Всегда рядом.</p>
-                        <div class="product-card__actions">
-                            <a class="product-card__link" href="product.html">Подробнее<span class="visually-hidden"> о товаре «Большой камень»</span></a>
-                            <button class="button product-card__button" type="button"
-                                data-product="Большой камень">Заказать</button>
-                        </div>
-                    </article>
-
-                    <article class="product-card product-card--soldout">
-                        <picture class="product-card__media">
-                            <source type="image/avif"
-                                srcset="images/rock-3-sm.avif 320w, images/rock-3-lg.avif 800w"
-                                sizes="(min-width: 1024px) 240px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px">
-                            <img class="product-card__image" src="images/rock-3-sm.webp"
-                                srcset="images/rock-3-sm.webp 320w, images/rock-3-lg.webp 800w"
-                                sizes="(min-width: 1024px) 240px, (min-width: 768px) 30vw, (min-width: 480px) 45vw, 104px"
-                                alt="Блестящий камень премиум-класса" width="320" height="320" loading="lazy">
-                        </picture>
-                        <p class="product-card__price">9999 ₽</p>
-                        <h3 class="product-card__title">Камень «Люкс»</h3>
-                        <p class="product-card__description">Камень подороже.</p>
-                        <div class="product-card__actions">
-                            <a class="product-card__link" href="product.html">Подробнее<span class="visually-hidden"> о товаре «Камень «Люкс»»</span></a>
-                            <button class="button product-card__button" type="button" data-product="Камень «Люкс»"
-                                disabled>Нет в наличии</button>
-                        </div>
-                    </article>
+                <div class="popular__grid" id="popular-products">
+                    <!-- карточки создаёт JavaScript (catalog.js → initPopular) из массива products -->
                 </div>
             </section>
 
             <aside class="promo" aria-labelledby="promo-title">
                 <h2 class="promo__title" id="promo-title">Камень дня</h2>
                 <p class="promo__text">Камень с глазками — скидка 20%. Он смотрит на вас. Купите его.</p>
-                <a class="promo__link" href="catalog.html">Найти в каталоге →</a>
+                <button class="button promo__button" type="button" data-open-dialog data-product-id="5">Быстрый заказ</button>
+                <a class="promo__link" href="product.html?id=5">Подробнее о камне →</a>
             </aside>
         </div>
 
@@ -175,9 +130,10 @@
 
         <!-- модальное окно: showModal() держит фокус внутри, Esc закрывает -->
         <dialog class="order-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
-            <h2 class="order-dialog__title" id="order-dialog-title">Оформление заявки</h2>
+            <h2 class="order-dialog__title" id="order-dialog-title">Быстрый заказ</h2>
+            <p class="order-dialog__product" id="order-dialog-product"></p>
 
-            <form class="order-form" id="order-form" action="#" method="post" novalidate>
+            <form class="order-form" id="quick-order-form" action="#" method="post" novalidate>
                 <input id="selected-product" name="selected-product" type="hidden">
 
                 <div class="order-form__field">
@@ -222,7 +178,7 @@
                 </div>
 
                 <div class="order-form__field order-form__field--checkbox">
-                    <input class="order-form__checkbox" id="order-agreement" name="agreement" type="checkbox" required>
+                    <input class="order-form__checkbox" id="order-agreement" name="agreement" type="checkbox" data-label="Согласие" required>
                     <label class="order-form__checkbox-label" for="order-agreement">Я согласен на обработку данных</label>
                 </div>
 
@@ -233,9 +189,6 @@
             </form>
         </dialog>
 
-        <p class="success-message" id="success-message" role="status" hidden>
-            Форма успешно отправлена! Камень уже собирается в путь.
-        </p>
     </main>
 
     <footer class="site-footer">
