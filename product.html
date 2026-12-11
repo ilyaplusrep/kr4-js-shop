@@ -13,6 +13,12 @@
 
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <script src="js/data.js" defer></script>
+    <script src="js/cart.js" defer></script>
+    <script src="js/catalog.js" defer></script>
+    <script src="js/product.js" defer></script>
+    <script src="js/modal.js" defer></script>
+    <script src="js/validation.js" defer></script>
     <script src="js/main.js" defer></script>
 </head>
 
@@ -21,6 +27,14 @@
 
     <header class="site-header">
         <a class="site-header__logo" href="index.html">RockRockRock</a>
+
+        <a class="header-cart" href="cart.html">
+            <svg class="header-cart__icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                <path d="M5 8h14l-1.2 12H6.2L5 8Zm4 0V6.5a3 3 0 0 1 6 0V8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+            </svg>
+            <span class="header-cart__text">Корзина</span>
+            <span class="header-cart__count" data-cart-count>0</span>
+        </a>
 
         <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
             <span class="nav-toggle__icon" aria-hidden="true"></span>
@@ -42,29 +56,31 @@
         <nav class="breadcrumbs" aria-label="Хлебные крошки">
             <a class="breadcrumbs__item breadcrumbs__link" href="index.html">Главная</a>
             <a class="breadcrumbs__item breadcrumbs__link" href="catalog.html">Каталог</a>
-            <span class="breadcrumbs__item breadcrumbs__item--current" aria-current="page">Камень Обыкновенный</span>
+            <span class="breadcrumbs__item breadcrumbs__item--current" id="product-breadcrumb" aria-current="page">Камень</span>
         </nav>
 
-        <article class="product">
-            <!-- picture: на телефоне широкий кадр 4:3, с 768px — квадратный.
-                 Внутри каждого варианта браузер берёт AVIF, если умеет, иначе WebP -->
+        <!-- содержимое заполняет JavaScript (product.js) по id из адреса: product.html?id=5 -->
+        <article class="product" id="product">
             <picture class="product__media">
-                <source media="(min-width: 768px)" type="image/avif" srcset="images/rock-1-lg.avif" width="350" height="350">
-                <source media="(min-width: 768px)" type="image/webp" srcset="images/rock-1-lg.webp" width="350" height="350">
-                <source type="image/avif" srcset="images/rock-1-wide.avif" width="350" height="262">
-                <img class="product__image" src="images/rock-1-wide.webp" alt="Серый гладкий камень круглой формы на светлом фоне" width="350" height="262">
+                <source id="product-source" type="image/avif" srcset="images/rock-1-lg.avif">
+                <img class="product__image" id="product-image" src="images/rock-1-lg.webp" alt="" width="350" height="350">
             </picture>
 
             <div class="product__info">
-                <span class="product__badge badge badge--hit">Хит</span>
-                <h1 class="product__title">Камень Обыкновенный</h1>
-                <p class="product__text">Классика жанра. Серый, круглый, надёжный. Не требует зарядки, обновлений и внимания. Идеально лежит на столе, полке или в кармане.</p>
-                <p class="product__price">99 ₽</p>
-                <a class="button" href="order.html">Оформить заявку</a>
+                <span class="product__badge badge" id="product-badge" hidden></span>
+                <h1 class="product__title" id="product-title">Камень</h1>
+                <p class="product__meta"><span id="product-category"></span> · <span id="product-rating"></span></p>
+                <p class="product__text" id="product-text"></p>
+                <p class="product__price" id="product-price"></p>
+                <p class="product__stock" id="product-stock"></p>
+                <div class="product__actions">
+                    <button class="button" type="button" id="product-add">Добавить в корзину</button>
+                    <a class="product__cart-link" href="cart.html">Перейти в корзину →</a>
+                </div>
             </div>
         </article>
 
-        <section class="specs-section" aria-labelledby="specs-title">
+        <section class="specs-section" id="specs" aria-labelledby="specs-title">
             <h2 class="specs-section__title" id="specs-title">Характеристики камня</h2>
 
             <!-- tabindex="0": если таблица прокручивается вбок, до неё можно дойти Tab-ом и листать стрелками -->
@@ -76,34 +92,15 @@
                             <th class="specs__cell specs__cell--head" scope="col">Значение</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr class="specs__row">
-                            <th class="specs__cell specs__cell--title" scope="row">Вес</th>
-                            <td class="specs__cell">450 г</td>
-                        </tr>
-                        <tr class="specs__row">
-                            <th class="specs__cell specs__cell--title" scope="row">Твёрдость по Моосу</th>
-                            <td class="specs__cell">6</td>
-                        </tr>
-                        <tr class="specs__row">
-                            <th class="specs__cell specs__cell--title" scope="row">Уровень спокойствия</th>
-                            <td class="specs__cell">10 из 10</td>
-                        </tr>
-                        <tr class="specs__row">
-                            <th class="specs__cell specs__cell--title" scope="row">Полезность</th>
-                            <td class="specs__cell">0</td>
-                        </tr>
-                        <tr class="specs__row">
-                            <th class="specs__cell specs__cell--title" scope="row">Требует ухода</th>
-                            <td class="specs__cell">Нет</td>
-                        </tr>
-                        <tr class="specs__row">
-                            <th class="specs__cell specs__cell--title" scope="row">Гарантия</th>
-                            <td class="specs__cell">Вечная — он камень</td>
-                        </tr>
-                    </tbody>
+                    <tbody id="product-specs"></tbody>
                 </table>
             </div>
+        </section>
+
+        <section class="not-found" id="product-not-found" hidden>
+            <h1 class="page-title">Такого камня нет</h1>
+            <p class="not-found__text">Возможно, его уже кто-то купил. Или его никогда не было.</p>
+            <a class="button" href="catalog.html">В каталог</a>
         </section>
     </main>
 
