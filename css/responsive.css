@@ -142,12 +142,34 @@ h3 {
     width: auto;
   }
 
-  /* сообщение об отправке — плашка в правом нижнем углу */
-  .success-message {
+  .toast {
     left: auto;
     right: var(--space-lg);
     bottom: var(--space-lg);
     max-width: 380px;
+  }
+
+  .catalog__toolbar {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 220px);
+    align-items: end;
+  }
+
+  /* корзина: позиция в одну строку */
+  .cart-item {
+    grid-template-columns: 80px minmax(0, 1fr) auto auto;
+    grid-template-areas:
+      "image info quantity sum"
+      "image remove remove remove";
+  }
+
+  .cart-item__image {
+    width: 80px;
+    height: 80px;
+  }
+
+  .cart-item__sum {
+    min-width: 100px;
+    text-align: right;
   }
 }
 
@@ -280,7 +302,35 @@ h3 {
 
   .product__price {
     font-size: 32px;
-    margin-bottom: var(--space-lg);
+    margin-bottom: var(--space-sm);
+  }
+
+  /* шапка: слово «Корзина» видно, корзина — после меню */
+  .site-header {
+    gap: var(--space-md);
+  }
+
+  .header-cart {
+    order: 3;
+    margin-left: 0;
+    padding: 0 var(--space-sm) 0 var(--space-md);
+  }
+
+  .header-cart__text {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+  }
+
+  .site-nav {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .site-nav__list {
+    gap: var(--space-md);
   }
 
   /* модальное окно */
@@ -361,6 +411,21 @@ h3 {
 
   .promo {
     transform: rotate(1.5deg);
+  }
+
+  .site-nav__list {
+    gap: var(--space-lg);
+  }
+
+  /* корзина: позиции слева, итог справа и липнет при прокрутке */
+  .cart {
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+
+  .cart-summary {
+    position: sticky;
+    top: var(--header-offset);
+    padding: var(--space-lg);
   }
 
   /* каталог: фильтры становятся боковой колонкой и липнут при прокрутке */

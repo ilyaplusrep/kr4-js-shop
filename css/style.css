@@ -699,7 +699,7 @@ main:focus {
 /* обёртка <picture>: занимает левую колонку на три строки (цена, название, описание) */
 .product-card__media {
   display: block;
-  grid-row: 1 / 4;
+  grid-row: 1 / 5;
 }
 
 .product-card__image {
@@ -1119,19 +1119,6 @@ main:focus {
   width: 100%;
 }
 
-/* сообщение об успешной отправке — на телефоне во всю ширину снизу */
-.success-message {
-  position: fixed;
-  left: var(--space-md);
-  right: var(--space-md);
-  bottom: var(--space-md);
-  z-index: 100;
-  padding: var(--space-md);
-  background-color: var(--color-accent-2);
-  border: var(--border);
-  box-shadow: var(--shadow);
-  font-weight: 800;
-}
 
 
 /* =========================================
@@ -1234,4 +1221,563 @@ body::before {
   opacity: 0.3;
   mix-blend-mode: multiply;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+
+/* =========================================
+   21. КР4: КОРЗИНА В ШАПКЕ
+   ========================================= */
+/* на узком экране в шапке три элемента: логотип, корзина, меню — уменьшаем зазоры */
+.site-header {
+  gap: var(--space-sm);
+}
+
+.header-cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-sm);
+  min-height: var(--tap-size);
+  min-width: var(--tap-size);
+  margin-left: auto;
+  padding: 0 var(--space-sm);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.header-cart:hover {
+  background-color: var(--color-accent-2);
+}
+
+.header-cart--active {
+  background-color: var(--color-accent-3);
+}
+
+.header-cart__icon {
+  flex-shrink: 0;
+}
+
+/* на телефоне слово «Корзина» скрыто визуально, но его читает скринридер */
+.header-cart__text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.header-cart__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text);
+  color: var(--color-surface);
+  font-size: 14px;
+  line-height: 1;
+}
+
+.header-cart__count--empty {
+  background-color: transparent;
+  color: var(--color-text-muted);
+}
+
+
+/* =========================================
+   22. КР4: КАРТОЧКА — ИЗБРАННОЕ, СТАРАЯ ЦЕНА, ПОДСВЕТКА ПОИСКА
+   ========================================= */
+.product-card__favorite {
+  position: absolute;
+  top: -14px;
+  right: 14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--transition), color var(--transition), transform var(--transition);
+}
+
+.product-card__favorite:hover {
+  transform: scale(1.08);
+}
+
+/* нажатое сердечко: состояние берём из aria-pressed */
+.product-card__favorite[aria-pressed="true"] {
+  background-color: var(--color-danger);
+  color: var(--color-surface);
+}
+
+.product-card__old-price,
+.product__old-price {
+  color: var(--color-text-muted);
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+.product-card__meta {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.highlight {
+  padding: 0 2px;
+  border-radius: 4px;
+  background-color: var(--color-accent-3);
+  color: inherit;
+}
+
+
+/* =========================================
+   23. КР4: КАТАЛОГ — ПОИСК, СОРТИРОВКА, ПУСТОЕ СОСТОЯНИЕ
+   ========================================= */
+.catalog__toolbar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+/* убираем у поиска системный крестик только в оформлении, функция остаётся */
+.catalog__search input {
+  appearance: none;
+}
+
+.catalog__empty {
+  margin-bottom: var(--space-lg);
+}
+
+.catalog-empty,
+.cart-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-lg) var(--space-md);
+  background-color: var(--color-surface);
+  border: 3px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.catalog-empty__icon {
+  color: var(--color-border);
+}
+
+/* число избранных в подписи фильтра */
+.filters__count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-text);
+  color: var(--color-surface);
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.catalog-empty__title {
+  font-size: 26px;
+}
+
+.catalog-empty__text,
+.catalog-empty__hint {
+  max-width: 420px;
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.catalog-empty__hint {
+  margin-top: var(--space-sm);
+}
+
+.catalog-empty__suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-sm);
+}
+
+.catalog-empty__chip {
+  min-height: var(--tap-size);
+  padding: 0 var(--space-md);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.catalog-empty__chip:hover {
+  background-color: var(--color-accent-2);
+}
+
+
+/* =========================================
+   24. КР4: СТРАНИЦА ТОВАРА
+   ========================================= */
+.product__meta {
+  margin-bottom: var(--space-sm);
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+
+.product__stock {
+  margin-bottom: var(--space-md);
+  font-weight: 800;
+  color: #2e6b18;
+}
+
+.product__stock--out {
+  color: var(--color-danger);
+}
+
+.product__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.product__cart-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  font-weight: 800;
+}
+
+.product__cart-link:hover {
+  color: var(--color-accent-dark);
+}
+
+.not-found {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+
+/* =========================================
+   25. КР4: КОРЗИНА
+   На телефоне: позиции списком, итог под ними.
+   ========================================= */
+.cart {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: start;
+  margin-bottom: var(--space-xl);
+}
+
+.cart__list {
+  display: grid;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+/* позиция: картинка слева, справа название; ниже количество, сумма и «Удалить» */
+.cart-item {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-areas:
+    "image info"
+    "quantity sum"
+    "remove remove";
+  gap: var(--space-sm) var(--space-md);
+  align-items: center;
+  padding: var(--space-md);
+  background-color: var(--color-surface);
+  border: var(--border);
+  border-radius: var(--radius-md);
+}
+
+.cart-item__image {
+  grid-area: image;
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.cart-item__info {
+  grid-area: info;
+}
+
+.cart-item__title {
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.cart-item__title:hover {
+  color: var(--color-accent-dark);
+}
+
+.cart-item__price {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.cart-item__quantity {
+  grid-area: quantity;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.cart-item__step {
+  width: var(--tap-size);
+  height: var(--tap-size);
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cart-item__step:hover {
+  background-color: var(--color-accent-2);
+}
+
+.cart-item__count {
+  min-width: 32px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.cart-item__sum {
+  grid-area: sum;
+  justify-self: end;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.cart-item__remove {
+  grid-area: remove;
+  justify-self: start;
+  min-height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-danger);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cart-summary {
+  padding: var(--space-md);
+  background-color: var(--color-accent-2);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.cart-summary__title {
+  margin-bottom: var(--space-md);
+  font-size: 28px;
+}
+
+.cart-summary__list {
+  margin: 0 0 var(--space-md);
+}
+
+.cart-summary__row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-xs) 0;
+}
+
+.cart-summary__row dd {
+  margin: 0;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* скидка: тёмный текст (на зелёном фоне оранжевый не проходит по контрасту) + пунктир */
+.cart-summary__row--discount {
+  border-top: 2px dashed var(--color-border);
+  font-weight: 700;
+}
+
+.cart-summary__row--total {
+  margin-top: var(--space-xs);
+  padding-top: var(--space-sm);
+  border-top: 2px solid var(--color-border);
+  font-size: 20px;
+}
+
+.promo-form {
+  margin-bottom: var(--space-md);
+}
+
+.promo-form__row {
+  display: flex;
+  gap: var(--space-sm);
+}
+
+.promo-form__row .order-form__input {
+  min-width: 0;
+}
+
+.promo-form__message {
+  min-height: 1.6em;
+  margin-top: var(--space-xs);
+  font-size: 14px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.promo-form__message--error {
+  color: var(--color-danger);
+}
+
+.promo-form__message--success {
+  color: #1f4d0f;
+}
+
+.cart-summary__checkout {
+  width: 100%;
+}
+
+.cart-empty {
+  margin-bottom: var(--space-xl);
+}
+
+.promo__button {
+  margin: var(--space-md) 0 var(--space-sm);
+}
+
+
+/* =========================================
+   26. КР4: ОШИБКИ ФОРМ И РЕЗУЛЬТАТ
+   ========================================= */
+.order-form__field--checkbox {
+  flex-wrap: wrap;
+}
+
+.order-form__error {
+  flex-basis: 100%;
+  margin-top: var(--space-xs);
+  color: var(--color-danger);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.order-form__hint--error {
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.form-summary {
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--color-danger-bg);
+  border: 2px solid var(--color-danger);
+  border-radius: var(--radius-sm);
+  color: var(--color-danger);
+  font-weight: 700;
+}
+
+.order-form--columns .form-summary {
+  grid-column: 1 / -1;
+}
+
+.order-form[aria-busy="true"] {
+  opacity: 0.7;
+}
+
+.order-dialog__product {
+  margin: calc(var(--space-sm) * -1) 0 var(--space-md);
+  font-weight: 800;
+}
+
+.order-result {
+  max-width: 560px;
+  margin-bottom: var(--space-xl);
+  padding: var(--space-md);
+  background-color: var(--color-accent-2);
+  border: var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow);
+}
+
+.order-result:focus {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.order-result__title {
+  margin-bottom: var(--space-md);
+  font-size: 26px;
+}
+
+.order-result__list {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-xs) var(--space-md);
+  margin: 0 0 var(--space-md);
+}
+
+.order-result__list dt {
+  font-weight: 800;
+}
+
+.order-result__list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.order-result__text {
+  margin-bottom: var(--space-md);
+}
+
+
+/* =========================================
+   27. КР4: УВЕДОМЛЕНИЯ (вместо alert)
+   ========================================= */
+.toast {
+  position: fixed;
+  left: var(--space-md);
+  right: var(--space-md);
+  bottom: var(--space-md);
+  z-index: 100;
+  padding: var(--space-md);
+  background-color: var(--color-accent-3);
+  border: var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-weight: 800;
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast--visible {
+  opacity: 1;
+  transform: translateY(0);
 }
